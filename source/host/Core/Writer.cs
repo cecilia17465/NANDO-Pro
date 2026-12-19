@@ -1,4 +1,4 @@
-﻿namespace NandoPro.Core;
+namespace NandoPro.Core;
 
 /// <summary>
 /// Synchronous implementation of the write operation, mirroring writer.cpp of the
@@ -58,11 +58,14 @@ public static class NandoWriter
                 if ((ulong)chunk > room) chunk = (int)room;
                 if (chunk <= 0) break;
 
-                port.Write(new[] { dataCommand, (byte)chunk });
-
-                var payload = new byte[chunk];
-                Buffer.BlockCopy(page, offset, payload, 0, chunk);
-                port.Write(payload);
+                // The device receives USB packets through a frame queue and
+                // dispatches each packet as one command. Keep the command
+                // header and its payload in a single write/USB transfer.
+                var packet = new byte[2 + chunk];
+                packet[0] = dataCommand;
+                packet[1] = (byte)chunk;
+                Buffer.BlockCopy(page, offset, packet, 2, chunk);
+                port.Write(packet);
 
                 offset += chunk;
                 bytesWritten += (ulong)chunk;
