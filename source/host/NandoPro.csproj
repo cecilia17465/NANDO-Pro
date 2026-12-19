@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>NANDO</AssemblyName>
+    <RootNamespace>NandoPro</RootNamespace>
+    <Product>NANDO</Product>
+    <AssemblyTitle>NANDO Programmer</AssemblyTitle>
+    <Description>NAND flash programmer for STM32 based devices</Description>
+    <Version>3.5.0</Version>
+    <Company>NANDO</Company>
+    <Copyright>GPLv3</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\*.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Assets\app_icon.ico" />
+  </ItemGroup>
+
+</Project>

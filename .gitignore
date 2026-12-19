@@ -1,0 +1,14 @@
+cscope.*
+*.swp
+*.tmp
+.vs/
+source/host/bin/
+source/host/obj/
+source/device/obj/
+source/device/*/obj/
+source/device/libs/spl/obj/
+source/device/libs/spl/libstm32f10x.a
+source/host/**/bin/
+source/host/**/obj/
+release/
+artifacts/

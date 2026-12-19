@@ -1,0 +1,3 @@
+# SPI NAND flash chip database
+# Name, page, block, total, spare, bb_mark, page_off, read, read_id, write, write_en, erase, status, busy_bit, busy_state, config_reg, status_reg, read_page, prog_exec, write_status, freq_khz, id1..id5
+W25N01GV, 2048, 131072, 134217728, 64, 0, 0, 3, 159, 2, 6, 216, 15, 0, 1, 176, 192, 19, 16, 31, 100000, 239, 170, 33, -, -

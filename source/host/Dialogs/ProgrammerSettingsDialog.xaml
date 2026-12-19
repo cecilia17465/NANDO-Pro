@@ -1,0 +1,43 @@
+<Window x:Class="NandoPro.Dialogs.ProgrammerSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Programmer Settings" Width="420" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Margin="0,12,0,0">
+            <Button Content="OK" Width="80" IsDefault="True" Click="OnOkClick"/>
+            <Button Content="Cancel" Width="80" Margin="6,0,0,0" IsCancel="True"/>
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="USB device name"
+                       Style="{StaticResource FieldLabel}" Margin="0,0,6,10"/>
+            <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PortComboBox" Height="24"
+                      Margin="0,0,0,10" IsEditable="True"
+                      ToolTip="Serial port used to talk to the programmer"/>
+
+            <CheckBox Grid.Row="1" Grid.ColumnSpan="2" x:Name="EnableHwEccCheck"
+                      Content="Enable HW ECC" Margin="0,0,0,6"/>
+            <CheckBox Grid.Row="2" Grid.ColumnSpan="2" x:Name="SkipBadBlocksCheck"
+                      Content="Skip bad blocks" Margin="0,0,0,6"/>
+            <CheckBox Grid.Row="3" Grid.ColumnSpan="2" x:Name="IncludeSpareAreaCheck"
+                      Content="Include spare area" Margin="0,0,0,6"/>
+            <CheckBox Grid.Row="4" Grid.ColumnSpan="2" x:Name="AlertCheck"
+                      Content="Alert after completion"/>
+        </Grid>
+    </DockPanel>
+</Window>
